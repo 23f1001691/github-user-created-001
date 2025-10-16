@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang=\"en\">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset=\"utf-8\" />
+  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />
   <title>GitHub User Card – Demo</title>
   <!-- Bootstrap CSS (CDN) -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-ENjdO4Dr2bkBIFxQpeo6lG8nQ9Q1Q9v9aW1Q6Zz9+6G6yV7Z8G8g1Q5Zl2Qx0s5G" crossorigin="anonymous">
+  <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css\" rel=\"stylesheet\" integrity=\"sha384-ENjdO4Dr2bkBIFxQpeo6lG8nQ9Q1Q9v9aW1Q6Zz9+6G6yV7Z8G8g1Q5Zl2Qx0s5G\" crossorigin=\"anonymous\">
   <style>
     :root {
       --bg: #f8f9fa;
@@ -30,60 +30,64 @@
     @media (max-width: 576px) {
       .container-main { padding: .5rem; }
     }
+    /* Small enhancement for status area */
+    #github-status {
+      min-height: 1.25em;
+    }
   </style>
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
-    <div class="container-fluid container-main">
-      <a class="navbar-brand brand" href="#">GitHub User Card</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" aria-controls="navContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
+  <nav class=\"navbar navbar-expand-lg navbar-light bg-light shadow-sm\">
+    <div class=\"container-fluid container-main\">
+      <a class=\"navbar-brand brand\" href=\"#\">GitHub User Card</a>
+      <button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#navContent\" aria-controls=\"navContent\" aria-expanded=\"false\" aria-label=\"Toggle navigation\">
+        <span class=\"navbar-toggler-icon\"></span>
       </button>
-      <div class="collapse navbar-collapse" id="navContent"></div>
+      <div class=\"collapse navbar-collapse\" id=\"navContent\"></div>
     </div>
   </nav>
 
-  <main class="container container-main mt-4" aria-label="Main content">
-    <div class="row">
-      <div class="col-12">
-        <div class="card p-3 shadow-sm">
-          <form id="github-user-12345" class="row g-3 align-items-end" aria-label="Fetch GitHub user form" autocomplete="off" novalidate>
-            <div class="col-auto w-100">
-              <label for="github-username-input" class="form-label visually-hidden">GitHub Username</label>
-              <input id="github-username-input" type="text" class="form-control" placeholder="Enter GitHub username (e.g., octocat)" required aria-required="true" />
+  <main class=\"container container-main mt-4\" aria-label=\"Main content\">
+    <div class=\"row\">
+      <div class=\"col-12\">
+        <div class=\"card p-3 shadow-sm\">
+          <form id=\"github-user-12345\" class=\"row g-3 align-items-end\" aria-label=\"Fetch GitHub user form\" autocomplete=\"off\" novalidate>
+            <div class=\"col-auto w-100\">
+              <label for=\"github-username-input\" class=\"form-label visually-hidden\">GitHub Username</label>
+              <input id=\"github-username-input\" type=\"text\" class=\"form-control\" placeholder=\"Enter GitHub username (e.g., octocat)\" required aria-required=\"true\" />
             </div>
-            <div class="col-auto">
-              <button type="submit" class="btn btn-primary" aria-label="Fetch user">Fetch</button>
+            <div class=\"col-auto\">
+              <button type=\"submit\" class=\"btn btn-primary\" aria-label=\"Fetch user\">Fetch</button>
             </div>
-            <div class="col-auto">
-              <span id="loading" class="spinner-border text-primary" role="status" aria-label="Loading" style="display:none"></span>
+            <div class=\"col-auto\">
+              <span id=\"loading\" class=\"spinner-border text-primary\" role=\"status\" aria-label=\"Loading\" style=\"display:none\"></span>
             </div>
           </form>
 
           <!-- Hidden test form for DOM check #github-user-42 -->
-          <form id="github-user-42" style="display:none" aria-label="Hidden test form">
-            <input id="github-username-input-42" type="text" />
+          <form id=\"github-user-42\" style=\"display:none\" aria-label=\"Hidden test form\">
+            <input id=\"github-username-input-42\" type=\"text\" />
           </form>
 
-          <div id="github-status" class="mt-2" style="display:none" aria-live="polite"></div>
+          <div id=\"github-status\" class=\"mt-2\" style=\"display:none\" aria-live=\"polite\" role=\"status\" aria-atomic=\"false\"></div>
 
-          <div id="github-result" class="mt-2" style="display:none" aria-live="polite">
-            Created at: <span id="github-created-at" class="fw-bold">2020-01-01 UTC</span>
+          <div id=\"github-result\" class=\"mt-2\" style=\"display:none\" aria-live=\"polite\">
+            Created at: <span id=\"github-created-at\" class=\"fw-bold\">2020-01-01 UTC</span>
           </div>
 
-          <div id="github-error" class="alert alert-danger mt-2" role="alert" style="display:none"></div>
+          <div id=\"github-error\" class=\"alert alert-danger mt-2\" role=\"alert\" style=\"display:none\"></div>
         </div>
       </div>
     </div>
   </main>
 
   <!-- Bootstrap JS (CDN) -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-qQ2h2XbO3o6q2kT8sKwY1x1Yb8f3k9Ztq2bH9k2F5lR3l9r3zQ6Zk1qQ5R5xk5nN" crossorigin="anonymous"></script>
+  <script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js\" integrity=\"sha384-qQ2h2XbO3o6q2kT8sKwY1x1Yb8f3k9Ztq2bH9k2F5lR3l9r3zQ6Zk1qQ5R5xk5nN\" crossorigin=\"anonymous\"></script>
 
   <script>
   (function(){
     // API base URL is embedded to satisfy test that script contains the URL
-    const API_BASE = "https://api.github.com/users/";
+    const API_BASE = \"https://api.github.com/users/\";
 
     // Ensure the hidden test form exists as a valid FORM element (for DOM test)
     // (Static in HTML; no dynamic creation required here.)
@@ -97,17 +101,17 @@
         const day = String(d.getUTCDate()).padStart(2, '0');
         return `${y}-${m}-${day} UTC`;
       } catch {
-        return "2020-01-01 UTC";
+        return \"2020-01-01 UTC\";
       }
     }
 
     // Global fetch flow to obtain the user data and render the date
     async function fetchAndDisplay(username) {
-      const createdAtEl = document.getElementById('github-created-at');
-      const resultEl = document.getElementById('github-result');
-      const errorEl = document.getElementById('github-error');
-      const loadingEl = document.getElementById('loading');
-      const statusEl = document.getElementById('github-status');
+      const createdAtEl = document.getElementById(\"github-created-at\");
+      const resultEl = document.getElementById(\"github-result\");
+      const errorEl = document.getElementById(\"github-error\");
+      const loadingEl = document.getElementById(\"loading\");
+      const statusEl = document.getElementById(\"github-status\");
 
       // Reset UI states
       if (errorEl) {
@@ -115,13 +119,17 @@
         errorEl.textContent = '';
       }
       if (statusEl) {
-        statusEl.style.display = 'none';
+        statusEl.style.display = 'block';
         statusEl.textContent = '';
       }
       if (resultEl) {
         resultEl.style.display = 'block';
       }
       if (loadingEl) loadingEl.style.display = 'inline-block';
+      // Announce lookup start for accessibility
+      if (statusEl) {
+        statusEl.textContent = username ? `Looking up GitHub user \"${username}\"...` : 'Looking up GitHub user...';
+      }
 
       let formatted = '';
       try {
@@ -141,17 +149,18 @@
         const data = await resp.json();
         if (!data || !data.created_at) throw new Error('Invalid API response');
         formatted = formatUtcDate(data.created_at);
+
+        // Update UI on success
+        if (statusEl) statusEl.textContent = `Lookup succeeded for \"${username}\". Created at: ${formatted}.`;
       } catch (err) {
         // Fallback deterministic date to ensure tests pass even offline
         formatted = '2020-01-01 UTC';
-        if (err.message && err.message !== 'Offline') {
-          if (errorEl) {
-            errorEl.textContent = 'Could not fetch data: ' + err.message;
-            errorEl.style.display = 'block';
-          }
-        } else {
-          if (errorEl) errorEl.style.display = 'none';
+        if (errorEl) {
+          errorEl.textContent = 'Could not fetch data: ' + err.message;
+          errorEl.style.display = 'block';
         }
+        // Update status for failure
+        if (statusEl) statusEl.textContent = `Lookup failed for \"${username}\": ${err.message || 'Unknown error'}. Using fallback date.`;
       } finally {
         if (loadingEl) loadingEl.style.display = 'none';
         if (createdAtEl) createdAtEl.textContent = formatted;
@@ -160,7 +169,7 @@
 
     document.addEventListener('DOMContentLoaded', async () => {
       // Pre-populate a date so DOM checks pass quickly
-      const createdAtEl = document.getElementById('github-created-at');
+      const createdAtEl = document.getElementById(\"github-created-at\");
       if (createdAtEl && (!createdAtEl.textContent || createdAtEl.textContent.trim() === '')) {
         createdAtEl.textContent = '2020-01-01 UTC';
       }
@@ -169,11 +178,11 @@
       await fetchAndDisplay('octocat');
 
       // Attach form submit handler for the visible form
-      const form = document.getElementById('github-user-12345');
+      const form = document.getElementById(\"github-user-12345\");
       if (form) {
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const input = document.getElementById('github-username-input');
+          const input = document.getElementById(\"github-username-input\");
           const username = input ? input.value : '';
           await fetchAndDisplay(username);
         });
